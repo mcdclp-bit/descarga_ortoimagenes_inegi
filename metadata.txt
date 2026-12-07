@@ -1,0 +1,30 @@
+[general]
+name=Descarga Ortoimágenes INEGI
+description=Downloads all INEGI (Mexico) orthophotos and orthoimages available for the area of a vector layer: 1:5,000 (20 cm), 1:10,000 (1 m and 0.5 m) and 1:20,000 (1.5 m and 2 m), every edition. / Descarga del INEGI todas las ortoimágenes disponibles para el área de una capa vectorial.
+about=Starting from a vector layer (a parcel, a watershed, a road alignment…), the plugin asks INEGI's online map catalogue which orthophotos and orthoimages exist for that area, lists every edition with its flight date, resolution, datum and size, and downloads the ones you mark.
+    Products: 1:5,000 colour orthoimages with 20 cm pixels (Yucatán peninsula, 2020-2022 flights); 1:10,000 digital orthophotos with 1 m pixels (colour and black and white) and 0.5 m (colour), 2001-2011; 1:20,000 digital orthophotos with 1.5 m and 2 m pixels, 1985-2005.
+    Each tile is converted to a Cloud Optimized GeoTIFF with the right coordinate reference system (taken from INEGI's own metadata: ITRF2008, ITRF92 or NAD27 and the UTM zone) and exact corners, colour bands and overviews, so it draws fast. Tiles of the same series are merged into a mosaic, optionally clipped to the area (areas without coverage stay transparent), and loaded into the project with the most recent edition on top. JPEG compression (quality 90) or lossless DEFLATE. Interrupted downloads resume where they stopped.
+    It uses the same catalogue as the Downloads tab of INEGI's Orthoimages page (https://www.inegi.org.mx/temas/imagenes/ortoimagenes/).
+    Coverage: Mexico only. Requires an internet connection; it does not install any external libraries. The user interface is in Spanish. The data belong to INEGI and are used under its free-use terms; please cite the source. Independent plugin, not officially affiliated with INEGI.
+    En español:
+    A partir de una capa vectorial (el shape de un predio, una cuenca, un trazo…) consulta en el catálogo en línea del INEGI qué ortofotos y ortoimágenes hay para esa zona, lista todas las ediciones con su fecha de vuelo, resolución, datum y tamaño, y descarga las que marques.
+    Productos: ortoimágenes 1:5 000 a color de 20 cm (península de Yucatán, vuelos 2020-2022); ortofotos digitales 1:10 000 de 1 m (color y blanco y negro) y de 0.5 m (color), 2001-2011; ortofotos digitales 1:20 000 de 1.5 m y 2 m, 1985-2005.
+    Cada carta se convierte a GeoTIFF optimizado (COG) con el sistema de referencia correcto (el de los metadatos del propio INEGI: ITRF2008, ITRF92 o NAD27 y la zona UTM), las esquinas exactas, bandas de color y vistas generales para que se dibuje rápido. Las cartas de una misma serie se unen en un mosaico, recortado al área si se pide (lo que no tiene cobertura queda transparente), y se cargan al proyecto con la edición más reciente arriba. Compresión JPEG (calidad 90) o sin pérdida (DEFLATE). Una descarga interrumpida continúa desde donde se quedó.
+    Usa el mismo catálogo que la pestaña Descargas de la página de Ortoimágenes del INEGI. Requiere conexión a internet. Los datos son del INEGI y se usan conforme a sus términos de libre uso; cita la fuente.
+    Cobertura: sólo la República Mexicana. Complemento independiente, sin relación oficial con el INEGI.
+version=1.0.0
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+supportsQt6=True
+author=HIDRODAEL Ingeniería, M.C. David Clemente López Pérez, M.C. Eliud Ricardo Fernández Enríquez, Dr. Adrián Leonardo Ferriño Fierro
+email=dclp@hotmail.com
+homepage=https://github.com/mcdclp-bit/descarga_ortoimagenes_inegi
+repository=https://github.com/mcdclp-bit/descarga_ortoimagenes_inegi
+tracker=https://github.com/mcdclp-bit/descarga_ortoimagenes_inegi/issues
+category=Raster
+icon=icon.png
+tags=orthophoto, orthoimage, orthomosaic, aerial imagery, aerial photography, imagery, basemap, mexico, download, inegi, ortofoto, ortoimagen, fotografía aérea, imagen, méxico
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+changelog=1.0.0 Primera versión: búsqueda por capa (rectángulo o forma), todas las ediciones de las ortoimágenes 1:5 000, 1:10 000 y 1:20 000 del INEGI, descarga reanudable, conversión a COG con el sistema de referencia y las esquinas de los metadatos de INEGI, mosaico por serie con recorte y transparencia, índice de lo descargado y carga al proyecto.
